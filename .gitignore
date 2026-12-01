@@ -1,5 +1,5 @@
-#terraform 
-**/.terraform/
-#stat files
-**/*.tfstat
-**/*.tfstat.*
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
