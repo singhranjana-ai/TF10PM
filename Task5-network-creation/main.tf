@@ -1,3 +1,4 @@
+#creation vpc
 resource "aws_vpc" "myvpc" {
   cidr_block = var.vpc_cidr
 
@@ -5,6 +6,7 @@ resource "aws_vpc" "myvpc" {
     Name = "my-vpc"
   }
 }
+#public subnet
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.myvpc.id
   cidr_block              = var.public_subnet_cidr
@@ -14,6 +16,7 @@ resource "aws_subnet" "public" {
     Name = "public-subnet"
   }
 }
+#private subnet
 resource "aws_subnet" "private" {
   vpc_id     = aws_vpc.myvpc.id
   cidr_block = var.private_subnet_cidr
@@ -22,6 +25,7 @@ resource "aws_subnet" "private" {
     Name = "private-subnet"
   }
 }
+#ig gateway
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.myvpc.id
 
@@ -29,6 +33,7 @@ resource "aws_internet_gateway" "igw" {
     Name = "my-igw"
   }
 }
+#public route table
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.myvpc.id
 
@@ -45,6 +50,7 @@ resource "aws_route_table_association" "public" {
   subnet_id      = aws_subnet.public.id
   route_table_id = aws_route_table.public.id
 }
+#private Route table
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.myvpc.id
 
@@ -90,3 +96,4 @@ resource "aws_security_group" "mysg" {
     Name = "my-sg"
   }
 }
+
